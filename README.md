@@ -26,6 +26,7 @@ SWYNEX-Data-Cleaning-Preparation/
 ├── cleaned_automobile.csv
 ├── cleaned_automobile.xlsx
 ├── audit_report.txt
+├── requirements.txt
 └── raw/
     └── imports-85.data
 ```
@@ -36,6 +37,7 @@ SWYNEX-Data-Cleaning-Preparation/
 - `cleaned_automobile.csv` — final cleaned dataset.
 - `cleaned_automobile.xlsx` — formatted workbook with Cleaned Data, Data Dictionary, and QA Summary sheets.
 - `audit_report.txt` — measured data-quality checks, imputation counts, and validation results.
+- `requirements.txt` — Python package dependencies (`pandas`, `openpyxl`).
 - `raw/imports-85.data` — original raw dataset, retained unchanged.
 
 ## Cleaning workflow
@@ -55,7 +57,7 @@ SWYNEX-Data-Cleaning-Preparation/
 Python 3.9 or newer is recommended.
 
 ```bash
-pip install pandas openpyxl
+pip install -r requirements.txt
 python clean_data.py
 ```
 
