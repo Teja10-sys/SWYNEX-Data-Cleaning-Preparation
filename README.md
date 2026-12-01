@@ -55,7 +55,7 @@ SWYNEX-Data-Cleaning-Preparation/
 Python 3.9 or newer is recommended.
 
 ```bash
-pip install -r requirements.txt
+pip install pandas openpyxl
 python clean_data.py
 ```
 

@@ -1,0 +1,74 @@
+SWYNEX TASK 1 - DATA CLEANING & PREPARATION
+UCI Automobile (imports-85) dataset
+==========================================================
+Report generated: 2026-11-30T14:10:12+00:00
+
+SOURCE / INPUT
+  Original rows: 205
+  Original columns: 26
+  Missing-value markers interpreted as null: '?'
+  Exact duplicate rows detected before cleaning: 0
+
+MISSING VALUES BEFORE CLEANING
+  Total missing cells: 59
+  - normalized_losses: 41
+  - num_of_doors: 2
+  - bore: 4
+  - stroke: 4
+  - horsepower: 2
+  - peak_rpm: 2
+  - price: 4
+
+CLEANING ACTIONS
+  1. Read the headerless source using the documented 26-column UCI schema.
+  2. Interpreted '?' as missing data.
+  3. Trimmed whitespace and standardized categorical text to lowercase.
+  4. Converted numeric fields to numeric data types; invalid tokens become null.
+  5. Removed exact duplicate rows only (if present).
+  6. Imputed numeric nulls using manufacturer median, then global median fallback.
+  7. Imputed missing door counts using body-style mode, then overall mode fallback.
+  8. Cast whole-number measures to nullable integer values.
+  9. Added S.No. as a sequential reference field.
+ 10. Flagged IQR outliers for review; did not delete or cap them.
+
+IMPUTATION DETAILS
+  - normalized_losses: 41 missing; 41 filled; method: manufacturer median; global median fallback
+  - bore: 4 missing; 4 filled; method: manufacturer median; global median fallback
+  - stroke: 4 missing; 4 filled; method: manufacturer median; global median fallback
+  - horsepower: 2 missing; 2 filled; method: manufacturer median; global median fallback
+  - peak_rpm: 2 missing; 2 filled; method: manufacturer median; global median fallback
+  - price: 4 missing; 4 filled; method: manufacturer median; global median fallback
+  - num_of_doors: 2 missing; 2 filled; method: body-style mode; overall mode fallback
+
+FINAL VALIDATION
+  Final rows: 205
+  Final columns (including S.No.): 27
+  Missing cells remaining: 0
+  Exact duplicate data rows remaining: 0
+  Rows retained: 205 of 205
+
+POTENTIAL OUTLIERS (IQR RULE; REVIEW ONLY)
+  - normalized_losses: 1 potential IQR outlier(s)
+  - wheel_base: 3 potential IQR outlier(s)
+  - length: 1 potential IQR outlier(s)
+  - width: 8 potential IQR outlier(s)
+  - engine_size: 10 potential IQR outlier(s)
+  - stroke: 20 potential IQR outlier(s)
+  - compression_ratio: 28 potential IQR outlier(s)
+  - horsepower: 6 potential IQR outlier(s)
+  - peak_rpm: 2 potential IQR outlier(s)
+  - city_mpg: 2 potential IQR outlier(s)
+  - highway_mpg: 3 potential IQR outlier(s)
+  - price: 15 potential IQR outlier(s)
+
+INTERPRETATION / LIMITATIONS
+  - Median/mode imputation preserves records but introduces estimated values.
+  - Manufacturer-level medians are used where available; global medians are fallback.
+  - IQR flags are statistical review signals, not proof of incorrect data.
+  - The source dataset is preserved unchanged in raw/imports-85.data.
+  - S.No. is added by this project and is not an original UCI attribute.
+
+OUTPUT FILES
+  cleaned_automobile.csv
+  cleaned_automobile.xlsx
+  audit_report.txt
